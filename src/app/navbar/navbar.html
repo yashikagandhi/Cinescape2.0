@@ -30,9 +30,9 @@
       <a class="nav-link text-white" href="#">Streams</a>
 
       
-      <select class="form-select w-auto">
+      <select class="form-select w-auto" (change)="onCityChange($event)" [value]="selectedCity">
         @for (city of cities; track city) {
-          <option [value]="city" [selected]="city === selectedCity">
+          <option [value]="city" >
             {{ city }}
           </option>
         }

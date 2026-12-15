@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component} from '@angular/core';
 import { Navbar } from './navbar/navbar';
 import { Home } from './home/home';
 import { Filter } from './filter/filter';
@@ -10,7 +10,7 @@ import { Filter } from './filter/filter';
   styleUrl: './app.css'
 })
 
-export class App {
+export class App{
 
   movieCollection = [
 
@@ -152,5 +152,6 @@ export class App {
     }
 
   }
+
 
 }
