@@ -1,0 +1,29 @@
+.bookBtn{
+                background-color: red;
+                color: white;
+                font-size: 15px;
+                padding: 12px;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+            .bookBtn:hover{
+                background-color: brown;
+            }
+
+            .container {
+                display: flex;
+            }
+
+            .text{
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .image{
+                width: 200px;
+                height: 300px;
+                border-radius: 20px;
+                margin: 20px;
+            }

@@ -1,0 +1,33 @@
+@if (movie) {
+
+    <div class="container" id = "container">
+
+        <img id="movieImage" alt="" class="image" [src]="movie.image">
+
+        <div class="text">
+
+            <h1 id="movieName">{{ movie.name }}</h1>
+
+            <p>{{ movie.genre }}</p>
+
+            <p>{{ movie.language }}</p>
+
+            <p>{{ movie.rating }}</p>
+
+            <p>{{ movie.releaseYear }}</p>
+
+
+            <button class="bookBtn">Book Tickets</button>
+
+        </div>
+
+    </div>
+
+
+
+
+} @else {
+
+    <h2>Movie not found!</h2>
+
+}
