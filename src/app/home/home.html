@@ -1,0 +1,31 @@
+<main class="container-fluid px-4 mt-4">
+  <h2 class="section-title mb-4">
+    Recommended Movies
+  </h2>
+
+  <div class="container-fluid mt-3">
+
+    <div class="row">
+
+      @for (movie of movieCollection; track movie.id){
+
+            
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 p-3">
+        <figure  class = "card">
+          <img [src]="movie.image" [alt]="movie.name" class="card-img-top">
+          <figcaption class = "card-body">
+            <h3>{{ movie.name }}</h3>
+            <span>{{ movie.language }}</span><br>
+            <span>{{ movie.rating }}</span><br>
+            <span>{{ movie.releaseYear }}</span><br>
+            <span>{{ movie.genre }}</span><br>
+            <button class = "btn btn-outline-danger Add">Add to Watchlist</button>
+          </figcaption>    
+                
+        </figure>
+      </div>
+
+    }
+    </div>
+  </div>
+</main>
