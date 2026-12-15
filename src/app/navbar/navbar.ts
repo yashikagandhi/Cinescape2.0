@@ -1,4 +1,4 @@
-import { Component, output } from '@angular/core';
+import { Component, output, computed, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -20,15 +20,36 @@ export class Navbar {
     'Chennai'
   ];
 
-  cityChanged = output<string>();
+  OnCityChange(event: Event): void {
+    const selected = event.target as HTMLSelectElement;
 
-  onCityChange(event: Event): void {
+    if (selected) {
+        this.selectedCity = selected.value;
+        this.selectCity();
+    }
+}
 
-    const city = (event.target as HTMLSelectElement).value;
-
-    this.selectedCity = city;
-
-    this.cityChanged.emit(city);
-
+  selectCity(): void{
+    this.chosenCity.emit({
+      city: this.selectedCity,
+    });
   }
+
+  chosenCity = output<{
+    city: string;
+  }>();
+
+  searchQuery = '';
+
+  OnSearch(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    this.searchQuery = input.value;
+
+    this.searchName.emit(this.searchQuery);
+  }
+
+  searchName = output<string>();
+
+  
 }

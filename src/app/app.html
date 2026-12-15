@@ -1,5 +1,5 @@
 
-<app-navbar>
+<app-navbar (chosenCity)="applyCityFilter($event)" (searchName)="applySearch($event)">
 </app-navbar>
 <app-filter
     (filtersApplied)="applyFilters($event)">

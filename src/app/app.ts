@@ -153,5 +153,23 @@ export class App{
 
   }
 
+  applyCityFilter(selectedCity: {
+    city: string;
+  }): void{
+
+    this.filteredMovies = this.movieCollection.filter((movie) => {
+        return movie.city.includes(selectedCity.city);
+    });
+  }
+
+  searchText = '';
+
+  applySearch(searchText: string): void {
+    this.filteredMovies = this.movieCollection.filter((movie) => {
+        return movie.name.toLowerCase().includes(searchText.toLowerCase());
+    });
+    
+  }
+
 
 }
