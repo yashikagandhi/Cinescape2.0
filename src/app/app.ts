@@ -18,69 +18,74 @@ export class App{
 
   movieCollection = this.movieService.movieCollection;
 
-  filteredMovies = this.movieCollection;
+  activeFilters = {
+    genres: [] as string[],
+    languages: [] as string[],
+    ratingSort: ''
+  };
+
+  selectedCity = '';
+  searchText = '';
 
   applyFilters(filters: {
     genres: string[];
     languages: string[];
     ratingSort: string;
   }): void {
-
-    this.filteredMovies = this.movieCollection.filter(movie => {
-
-      const matchesGenre =
-        filters.genres.length === 0 ||
-        filters.genres.includes(movie.genre);
-
-      const matchesLanguage =
-        filters.languages.length === 0 ||
-        filters.languages.includes(movie.language);
-
-      return matchesGenre && matchesLanguage;
-
-    });
-
-    console.log(filters.ratingSort);
-
-    if (filters.ratingSort === 'high') {
-      this.filteredMovies.sort((a, b) => b.rating - a.rating);
-
-    }else if (filters.ratingSort === 'low') {
-      this.filteredMovies.sort((a, b) => a.rating - b.rating);
-    }
-
-    this.movieService.filteredMovies.set(this.filteredMovies);
-
-  }
-  
-
-  applyCityFilter(selectedCity: {
-    city: string;
-  }): void{
-
-    this.filteredMovies = this.movieCollection.filter((movie) => {
-        return movie.city.includes(selectedCity.city);
-    });
-
-    this.movieService.filteredMovies.set(this.filteredMovies);
+    this.activeFilters = filters;
+    this.updateMovies();
   }
 
-  searchText = '';
+  applyCityFilter(selectedCity: { city: string }): void {
+    this.selectedCity = selectedCity.city;
+    this.updateMovies();
+  }
 
   applySearch(searchText: string): void {
-    this.filteredMovies = this.movieCollection.filter((movie) => {
-        return movie.name.toLowerCase().includes(searchText.toLowerCase());
-    });
-
-    this.movieService.filteredMovies.set(this.filteredMovies);
-    
+    this.searchText = searchText;
+    this.updateMovies();
   }
+
+  updateMovies(): void {
+
+    let result = this.movieCollection.filter(movie => {
+
+      const matchesGenre =
+        this.activeFilters.genres.length === 0 ||
+        this.activeFilters.genres.includes(movie.genre);
+
+      const matchesLanguage =
+        this.activeFilters.languages.length === 0 ||
+        this.activeFilters.languages.includes(movie.language);
+
+      const matchesCity =
+        this.selectedCity === '' ||
+        movie.city.includes(this.selectedCity);
+
+      const matchesSearch =
+        movie.name.toLowerCase().includes(this.searchText.toLowerCase());
+
+        return matchesGenre && matchesLanguage && matchesCity && matchesSearch;
+      });
+
+      if (this.activeFilters.ratingSort === 'high') {
+        result.sort((a, b) => b.rating - a.rating);
+      }
+      else if (this.activeFilters.ratingSort === 'low') {
+        result.sort((a, b) => a.rating - b.rating);
+      }
+
+    this.movieService.filteredMovies.set(result);
+  }
+
 
   selectedMovie: any = null;
 
   showMovieDetails(movie: any): void {
     this.selectedMovie = movie;
   }
+
+  
 
 
 }

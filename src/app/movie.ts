@@ -110,7 +110,35 @@ export class MovieService {
         isAvailable: false,
         image: "/images/Matrubhumi.jpg",
         city: ["Lucknow"]
+    },
+
+    {
+        id: 109,
+        name: "You Can See Everything",
+        genre: "Drama",
+        language: "English",
+        rating: 9.5,
+        releaseYear: 2008,
+        ticketPrice: 270,
+        isAvailable: false,
+        image: "/images/YouCanSeeEverything.jpg",
+        city: ["Mumbai", "Delhi", "Lucknow", "Pune", "Chennai"]
+    },
+
+    {
+        id: 110,
+        name: "AadiAnant",
+        genre: "Drama",
+        language: "Hindi",
+        rating: 8.1,
+        releaseYear: 2008,
+        ticketPrice: 270,
+        isAvailable: false,
+        image: "/images/AadiAnant.jpg",
+        city: ["Mumbai", "Delhi", "Lucknow", "Pune", "Chennai"]
     }
+
+
 
   ];
 

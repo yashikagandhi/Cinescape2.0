@@ -1,4 +1,5 @@
-import { Component, output, computed, signal } from '@angular/core';
+import { Component, output, inject } from '@angular/core';
+import { Watchlist } from '../watchlist';
 
 @Component({
   imports: [],
@@ -50,6 +51,6 @@ export class Navbar {
   }
 
   searchName = output<string>();
-
+  watchlist = inject(Watchlist);
   
 }

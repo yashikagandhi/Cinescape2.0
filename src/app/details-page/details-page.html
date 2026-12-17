@@ -1,6 +1,10 @@
 @if (movie) {
 
-    <div class="container" id = "container">
+    <div class="banner" 
+    [style.background-image]="'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 25%, rgba(0,0,0,0.75) 45%, rgba(0,0,0,0.25) 75%, rgba(0,0,0,0.6) 100%), url(' + movie.image + ')'">
+
+    <div class="container" id = "container" >
+
 
         <img id="movieImage" alt="" class="image" [src]="movie.image">
 
@@ -16,11 +20,14 @@
 
             <p>{{ movie.releaseYear }}</p>
 
-
-            <button class="bookBtn">Book Tickets</button>
+            <div class="d-flex gap-3">
+                <button class="btn btn-outline-danger bookBtn">Book Tickets</button>
+                <button class="btn btn-outline-danger WatchlistBtn" (click)="watchlist.toggle(movie)" >{{ watchlist.isAdded(movie.id) ? 'Remove from Watchlist' : 'Add to Watchlist' }}</button>
+            </div>
 
         </div>
 
+    </div>
     </div>
 
 

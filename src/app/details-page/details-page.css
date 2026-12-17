@@ -1,15 +1,3 @@
-.bookBtn{
-                background-color: red;
-                color: white;
-                font-size: 15px;
-                padding: 12px;
-                border-radius: 5px;
-                cursor: pointer;
-            }
-
-            .bookBtn:hover{
-                background-color: brown;
-            }
 
             .container {
                 display: flex;
@@ -26,4 +14,12 @@
                 height: 300px;
                 border-radius: 20px;
                 margin: 20px;
+            }
+
+            .banner {
+                position: relative;
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                color: white;
             }

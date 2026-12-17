@@ -38,6 +38,26 @@
         }
       </select>
 
+      <button type="button" class="btn btn-outline-success dropdown-toggle" 
+      id = "watchlist" data-bs-toggle="dropdown" 
+      aria-expanded="false" > Items added to Watchlist: ( {{ watchlist.count() }} )</button>
+
+      <ul class="dropdown-menu dropdown-menu-end" id = "watchlist-menu">
+        @if (watchlist.moviesAdded().length === 0) {
+
+          <li><span class="dropdown-item-text">Your watchlist is empty!</span></li>
+
+        } @else {
+
+            @for (movie of watchlist.moviesAdded(); track movie.id) {
+
+              <li><span class="dropdown-item-text">{{ movie.name }}</span></li>
+
+            }
+
+        }
+      </ul>
+
     </div>
 
   </div>
