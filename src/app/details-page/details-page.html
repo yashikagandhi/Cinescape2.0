@@ -1,27 +1,46 @@
 @if (movie) {
 
     <div class="banner" 
-    [style.background-image]="'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 25%, rgba(0,0,0,0.75) 45%, rgba(0,0,0,0.25) 75%, rgba(0,0,0,0.6) 100%), url(' + movie.image + ')'">
+    [style.background-image]="'linear-gradient(to right, rgba(12,12,15,1) 5%, rgba(12,12,15,0.95) 35%, rgba(12,12,15,0.65) 70%, rgba(12,12,15,0.85) 100%), url(' + movie.image + ')'">
 
     <div class="container" id = "container" >
 
+        <div class="card-display">
+          <img [src]="movie.image" [alt]="movie.name" class="movie-poster">
+        </div>
 
-        <img id="movieImage" alt="" class="image" [src]="movie.image">
 
-        <div class="text">
+        <div class="movie-info">
 
-            <h1 id="movieName">{{ movie.name }}</h1>
+          <h1>{{ movie.name }}</h1>
 
-            <p>{{ movie.genre }}</p>
+          <mat-chip-set class="movie-tags">
+            <mat-chip>{{ movie.genre }}</mat-chip>
+            <mat-chip>{{ movie.language }}</mat-chip>
+          </mat-chip-set>
 
-            <p>{{ movie.language }}</p>
+          <br>
 
-            <p>{{ movie.rating }}</p>
 
-            <p>{{ movie.releaseYear }}</p>
+            <span>
+
+                <mat-icon>star</mat-icon>
+
+                {{ movie.rating }}/10
+            </span>
+
+            <br>
+
+
+            <span>
+              <mat-icon>calendar_today</mat-icon>
+              {{ movie.releaseYear }}
+            </span>
+
+        <br><br>
 
             <div class="d-flex gap-3">
-                <button class="btn btn-outline-danger bookBtn">Book Tickets</button>
+                <a [routerLink]="['/booking', movie.id]"><button class="btn btn-outline-danger bookBtn">Book Tickets</button></a>
                 <button class="btn btn-outline-danger WatchlistBtn" (click)="watchlist.toggle(movie)" >{{ watchlist.isAdded(movie.id) ? 'Remove from Watchlist' : 'Add to Watchlist' }}</button>
             </div>
 

@@ -1,0 +1,81 @@
+@if (movie) {
+    
+    <nav class="date-navbar">
+
+    <div class="date-container">
+
+      <div class="date-heading">
+        <span>SELECT DATE</span>
+      </div>
+
+      @for (date of dates; track date.label) {
+
+        <button
+          class="date-option"
+          [class.active]="selectedDate === date.label"
+          (click)="selectDate(date.label)">
+
+          <span class="date-day">{{ date.day }}</span>
+          <span class="date-month">{{ date.month }}</span>
+
+        </button>
+
+      }
+
+    </div>
+
+  </nav>
+
+
+  <div class="booking-container">
+
+    <div class="movie-heading">
+      <h1>{{ movie.name }}</h1>
+      <p>Choose a cinema and showtime</p>
+    </div>
+
+    <div class="theatre-list">
+
+      @for (theatre of theatres; track theatre) {
+
+        <div class="theatre-row">
+
+          <div class="theatre-name">
+            <h3>{{ theatre }}</h3>
+            
+          </div>
+
+          <div class="showtimes">
+
+            <mat-chip-listbox
+              [value]="selectedTime"
+              (change)="selectTime($event.value)">
+
+              @for (time of showtimes; track time) {
+
+                <mat-chip-option [value]="time">
+                  {{ time }}
+                </mat-chip-option>
+
+              }
+
+            </mat-chip-listbox>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+    
+
+
+
+
+
+} @else {
+    <h1>Movie not found</h1>
+}

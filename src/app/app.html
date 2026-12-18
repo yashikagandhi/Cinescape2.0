@@ -1,9 +1,15 @@
 
 <app-navbar (chosenCity)="applyCityFilter($event)" (searchName)="applySearch($event)">
 </app-navbar>
-<app-filter
-    (filtersApplied)="applyFilters($event)">
-  </app-filter>
+
+@if (router.url === ''){
+    <div class="page-toolbar">
+        <app-filter
+            (filtersApplied)="applyFilters($event)">
+        </app-filter>
+    </div>
+}
+
 
 <router-outlet></router-outlet>
 

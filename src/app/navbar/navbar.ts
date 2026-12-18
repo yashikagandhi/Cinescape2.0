@@ -1,8 +1,11 @@
 import { Component, output, inject } from '@angular/core';
 import { Watchlist } from '../watchlist';
+import { MatListModule } from '@angular/material/list';
+import { MatMenuModule } from '@angular/material/menu';
+
 
 @Component({
-  imports: [],
+  imports: [MatListModule, MatMenuModule],
   selector: 'app-navbar',
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',

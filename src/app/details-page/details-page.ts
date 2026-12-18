@@ -2,9 +2,15 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MovieService } from '../movie';
 import { Watchlist } from '../watchlist';
+import { BookingPage } from '../booking-page/booking-page';
+import { RouterLink } from '@angular/router';
+
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
-  imports: [],
+  imports: [MatButtonModule, MatIconModule, MatChipsModule, BookingPage, RouterLink],
   selector: 'app-details-page',
   styleUrl: './details-page.css',
   templateUrl: './details-page.html',

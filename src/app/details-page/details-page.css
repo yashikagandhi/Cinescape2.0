@@ -1,7 +1,37 @@
 
             .container {
                 display: flex;
+                align-items: center;
+                gap: 55px;
+
+                max-width: 1000px;
+                width: 100%;
+                margin: auto;
             }
+
+            .card-display{
+                perspective: 1000px; 
+                display: inline-block;
+            }
+
+            .movie-poster {
+                width: 280px;
+                height: 410px;
+
+                object-fit: cover;
+
+                border-radius: 12px;
+
+                transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+                box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            }
+
+            .movie-poster :hover img{
+                transform: translateZ(20px);
+                box-shadow: 20px 25px 40px rgba(0, 0, 0, 0.35);
+            }
+
 
             .text{
                 display: flex;
@@ -17,9 +47,17 @@
             }
 
             .banner {
-                position: relative;
+                min-height: 800px;
+
                 background-size: cover;
                 background-position: center;
                 background-repeat: no-repeat;
+
+                display: flex;
+                align-items: center;
+
                 color: white;
+
+
+                padding: 60px 8%;
             }

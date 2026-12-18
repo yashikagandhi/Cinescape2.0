@@ -2,7 +2,7 @@ import { Component, inject} from '@angular/core';
 import { Navbar } from './navbar/navbar';
 import { Filter } from './filter/filter';
 import { MovieService } from './movie';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet,Router } from '@angular/router';
 
 @Component({
   standalone: true,
@@ -13,6 +13,8 @@ import { RouterOutlet } from '@angular/router';
 })
 
 export class App{
+
+  router = inject(Router);
 
   movieService = inject(MovieService);
 

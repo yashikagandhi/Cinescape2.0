@@ -136,7 +136,33 @@ export class MovieService {
         isAvailable: false,
         image: "/images/AadiAnant.jpg",
         city: ["Mumbai", "Delhi", "Lucknow", "Pune", "Chennai"]
-    }
+    },
+
+    {
+        id: 111,
+        name: "Amba",
+        genre: "Drama",
+        language: "Hindi",
+        rating: 8.1,
+        releaseYear: 2008,
+        ticketPrice: 270,
+        isAvailable: false,
+        image: "/images/Amba.jpg",
+        city: ["Mumbai", "Delhi", "Lucknow", "Pune", "Chennai"]
+    },
+
+    {
+        id: 112,
+        name: "Kabhi Khushi Kabhi Gam",
+        genre: "Comedy",
+        language: "Hindi",
+        rating: 8.1,
+        releaseYear: 2008,
+        ticketPrice: 270,
+        isAvailable: false,
+        image: "/images/KabhiKhushiKabhiGham.jpg",
+        city: ["Mumbai", "Delhi", "Lucknow", "Pune", "Chennai"]
+    },
 
 
 
