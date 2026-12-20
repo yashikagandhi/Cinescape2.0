@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { MovieService } from '../movie';
 import { MatChipsModule } from '@angular/material/chips';
 
+
 @Component({
   imports: [RouterLink, MatChipsModule],
   selector: 'app-booking-page',
@@ -42,7 +43,7 @@ export class BookingPage {
 
   selectDate(date: string) {
     this.selectedDate = date;
-    this.selectedTime = '';
+    
   }
 
   selectTime(time: string) {

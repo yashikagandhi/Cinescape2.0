@@ -1,0 +1,51 @@
+
+.seat-container {
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    min-width: max-content;
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+}
+
+.button-group input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.button-group label {
+    padding: 8px 16px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+}
+
+.button-group input[type="checkbox"]:checked + label {
+    background-color: green;
+    border-color: rgb(1, 93, 1);
+    color: white;
+}
+
+.button-group input[type="checkbox"]:focus-visible + label {
+    outline: 2px solid #0066cc;
+    outline-offset: 2px;
+}
+
+.seat-gap {
+    width: 20px;
+    
+}
+

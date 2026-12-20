@@ -53,7 +53,7 @@
 
               @for (time of showtimes; track time) {
 
-                <mat-chip-option [value]="time">
+                <mat-chip-option [value]="time" [routerLink]="['/selectSeat', movie.id]">
                   {{ time }}
                 </mat-chip-option>
 

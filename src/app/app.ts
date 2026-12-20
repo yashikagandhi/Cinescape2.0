@@ -1,4 +1,4 @@
-import { Component, inject} from '@angular/core';
+import { Component, inject, OnInit} from '@angular/core';
 import { Navbar } from './navbar/navbar';
 import { Filter } from './filter/filter';
 import { MovieService } from './movie';
@@ -12,9 +12,15 @@ import { RouterOutlet,Router } from '@angular/router';
   styleUrl: './app.css'
 })
 
-export class App{
+export class App implements OnInit{
+
+  
 
   router = inject(Router);
+   ngOnInit() : void{
+    console.log(this.router.url);
+   }
+  
 
   movieService = inject(MovieService);
 

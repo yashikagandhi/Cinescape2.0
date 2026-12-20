@@ -1,0 +1,42 @@
+
+<div class="container-fluid mt-3 seat-container">
+
+    @for (row of Theatre1AllSeats; track row.row) {
+
+        @for (section of row.sections; track section.name) {
+
+            <div class="seat-row">
+
+                @for (seat of section.seats; track $index) {
+
+                    @if (seat !== null) {
+
+                        <div class="button-group">
+                            <input type="checkbox" [id]="'seat-' + seat.id" [value]="seat.number" name="seats">
+
+                            <label [for]="'seat-' + seat.id"> {{ seat.number }} </label>
+                        </div>
+
+                    } @else {
+
+                        <div class="seat-gap"></div>
+
+                    }
+
+                }
+
+            </div>
+
+            
+
+        }
+
+        <hr>
+
+    }
+
+</div>
+
+<hr>
+
+
