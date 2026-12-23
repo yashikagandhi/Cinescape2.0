@@ -1,20 +1,71 @@
 
+<div class="container-fluid mt-3">
+
+    <form class="seat-limit-form">
+
+        <label for="maxSeats">How many seats would you like to book?</label>
+
+        <input
+            type="number"
+            id="maxSeats"
+            name="maxSeats"
+            min="1"
+            max="10"
+            [(ngModel)]="maxSeats"
+            (ngModelChange)="updateMaxSeats($event)"
+            required
+        >
+
+    </form>
+
+    <p>Selected seats: {{ selectedSeats.length }} / {{ maxSeats }}</p>
+
+</div>
+
+
+
+
+
+
 <div class="container-fluid mt-3 seat-container">
 
-    @for (row of Theatre1AllSeats; track row.row) {
+    @for (row of TheatreAllSeats; track row.row) {
+
+        <h3 class="text-center">₹ {{ row.value }}</h3>
+
+            <hr>
 
         @for (section of row.sections; track section.name) {
 
-            <div class="seat-row">
+            
+
+            
+            <div class="theatre-row">
+
+                <div class="section-name">
+                    {{ section.name }}
+                </div>
+
+                <div class="seat-row">
 
                 @for (seat of section.seats; track $index) {
 
                     @if (seat !== null) {
 
                         <div class="button-group">
-                            <input type="checkbox" [id]="'seat-' + seat.id" [value]="seat.number" name="seats">
+                            <input
+                                type="checkbox"
+                                [id]="'seat-' + seat.id"
+                                [value]="seat.number"
+                                name="seats"
+                                [checked]="selectedSeats.includes(seat.id)"
+                                [disabled]="!seat.available || (!selectedSeats.includes(seat.id) && selectedSeats.length >= maxSeats)"
+                                (change)="selectSeat(seat.id)"
+                            >
 
-                            <label [for]="'seat-' + seat.id"> {{ seat.number }} </label>
+                            <label [for]="'seat-' + seat.id">
+                                <span>{{ seat.number }}</span>
+                            </label>
                         </div>
 
                     } @else {
@@ -25,18 +76,40 @@
 
                 }
 
+                </div>
             </div>
-
-            
 
         }
 
-        <hr>
+        
 
     }
 
 </div>
 
-<hr>
+<div class="theatre-screen-container">
+
+    <div class="theatre-screen"></div>
+
+    <p>All eyes this way please</p>
+
+</div>
+
+@if(movie){
+    <div class="d-flex justify-content-center mt-3">
+
+    <button
+        class="btn btn-primary"
+        [disabled]="selectedSeats.length === 0"
+        (click)="proceedToPayment()">
+
+        Proceed to pay
+
+    </button>
+
+</div>
+}
+
+
 
 

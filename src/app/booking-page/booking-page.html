@@ -36,12 +36,12 @@
 
     <div class="theatre-list">
 
-      @for (theatre of theatres; track theatre) {
+      @for (theatre of theatres; track theatre.id) {
 
         <div class="theatre-row">
 
           <div class="theatre-name">
-            <h3>{{ theatre }}</h3>
+            <h3>{{ theatre.name }}</h3>
             
           </div>
 
@@ -51,9 +51,9 @@
               [value]="selectedTime"
               (change)="selectTime($event.value)">
 
-              @for (time of showtimes; track time) {
+              @for (time of theatre.showTimes; track time) {
 
-                <mat-chip-option [value]="time" [routerLink]="['/selectSeat', movie.id]">
+                <mat-chip-option [value]="time" [routerLink]="['/selectSeat', movie.id, theatre.id]">
                   {{ time }}
                 </mat-chip-option>
 

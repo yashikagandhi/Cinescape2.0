@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
 import { MovieService } from '../movie';
 import { MatChipsModule } from '@angular/material/chips';
+import { theatre } from '../interfaces';
 
 
 @Component({
@@ -29,13 +30,13 @@ export class BookingPage {
     { day: '07', month: 'JAN', label: '7 January' }
   ];
 
-  theatres = [
-    'Cinepolis: Nexus Seawoods, Nerul, Navi Mumbai',
-    'Cinepolis: Lake shore, Thane (EX Vivana Mall)',
-    'INOX Megaplex: Sky City Mall, Boriwali'
-  ];
 
-  showtimes = ['6:10 PM', '9:00 PM', '11:20 PM'];
+  theatres: theatre[] = [
+    {id: 1, name: "Cinepolis: Nexus Seawoods, Nerul, Navi Mumbai", showTimes: ['6:10 PM', '9:00 PM', '11:20 PM']   },
+    {id: 2, name: "Cinepolis: Nexus Seawoods, Nerul, Navi Mumbai", showTimes: ['6:10 PM', '9:00 PM', '11:20 PM']   },
+    {id: 3, name: "Cinepolis: Nexus Seawoods, Nerul, Navi Mumbai", showTimes: ['6:10 PM', '9:00 PM', '11:20 PM']   },
+  ]
+
 
   selectedDate = '';
 

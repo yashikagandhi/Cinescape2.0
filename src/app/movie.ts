@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { MovieObj } from './interfaces';
 
 @Injectable({
   providedIn: 'root'
@@ -6,7 +7,7 @@ import { Injectable, signal } from '@angular/core';
 
 export class MovieService {
 
-  movieCollection = [
+  movieCollection: MovieObj[] = [
 
     {
         id: 101,
