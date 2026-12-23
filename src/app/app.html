@@ -2,14 +2,11 @@
 <app-navbar (chosenCity)="applyCityFilter($event)" (searchName)="applySearch($event)">
 </app-navbar>
 
-<!-- @if (router.url == '/'){ -->
-    <div class="page-toolbar">
+<!-- @if (isHomePage) {
         <app-filter
             (filtersApplied)="applyFilters($event)">
         </app-filter>
-        
-    </div>
-<!-- } -->
+} -->
 
 
 <router-outlet></router-outlet>

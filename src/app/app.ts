@@ -93,7 +93,10 @@ export class App implements OnInit{
     this.selectedMovie = movie;
   }
 
-  
+  get isHomePage(): boolean {
+    const path = this.router.url.split('?')[0];
+    return path === '/' || path === '';
+  }
 
 
 }

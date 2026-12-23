@@ -1,17 +1,98 @@
-.filter button {
-    background: #252932;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 20px;
+.filter .btn-secondary.dropdown-toggle {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.48rem 1.15rem;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.filter button:hover {
-    background: #3b414d;
+.filter .btn-secondary.dropdown-toggle:hover,
+.filter .btn-secondary.dropdown-toggle:focus,
+.filter .btn-secondary.dropdown-toggle.show {
+    border-color: var(--border-hover);
+    background-color: var(--accent-purple-soft);
+    color: var(--text-primary);
 }
 
-.dropdown-menu {
+.filter .dropdown-menu {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    color: var(--text-primary);
+    min-width: 260px;
+    box-shadow: 0 18px 40px rgba(4, 7, 15, 0.72);
+}
+
+.filter h6 {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-teal);
+    margin-bottom: 0.5rem;
+}
+
+.filter hr {
+    border-color: var(--border-subtle);
+    opacity: 1;
+    margin: 0.85rem 0;
+}
+
+.filter .form-check-label {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.filter .form-check-input {
+    background-color: var(--bg-sunken);
+    border-color: var(--border-subtle);
+    cursor: pointer;
+}
+
+.filter .form-check-input:checked {
+    background-color: var(--accent-teal);
+    border-color: var(--accent-teal);
+}
+
+.filter .form-check-input:focus {
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+}
+
+.filter .form-select {
+    background-color: var(--bg-sunken);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+.filter .form-select:focus {
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+}
+
+.filter .btn-dark {
+    width: 100%;
+    margin-left: 0 !important;
+    margin-top: 0.9rem !important;
+    margin-bottom: 0.15rem !important;
     border: none;
-    border-radius: 10px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
-    min-width: 230px;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-teal);
+    color: var(--accent-teal-ink);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.55rem 1rem;
+    transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.filter .btn-dark:hover {
+    background-color: var(--accent-teal-hover);
+    box-shadow: 0 0 18px rgba(45, 212, 191, 0.3);
 }

@@ -1,31 +1,103 @@
+/* Subtle Sable-style purple/navy atmosphere anchored at the top of the catalog */
+.home-page {
+    background:
+        radial-gradient(ellipse 75% 320px at 50% 0%, rgba(139, 92, 246, 0.18), transparent 62%),
+        var(--bg-canvas);
+    min-height: 100%;
+}
+
 .movieCard {
     display: flex;
 }
 
+
 .card {
     width: 100%;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(4, 7, 15, 0.55);
+}
+
+.poster-frame {
+    display: block;
+    overflow: hidden;
+    background-color: var(--bg-sunken);
 }
 
 .card-img-top {
+    width: 100%;
     height: 350px;
     object-fit: cover;
+    transition: transform 280ms ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.03);
+}
+
+.card-body {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    padding: 1rem 1.1rem 1.15rem;
 }
 
 .movie-toolbar {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
     flex-wrap: wrap;
     gap: 20px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .movie-toolbar h2 {
-    font-size: 30px;
-    font-weight: 700;
-    margin-bottom: 5px}
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
 
 .movie-toolbar p {
-    color: #777;
+    color: var(--text-secondary);
     margin: 0;
+}
+
+.movie-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin: 0 0 0.6rem;
+}
+
+.movie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.meta-chip {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    background-color: var(--bg-sunken);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 0.15rem 0.55rem;
+}
+
+.movie-rating {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-teal);
 }

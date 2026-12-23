@@ -1,11 +1,14 @@
 import { Component, output, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { Watchlist } from '../watchlist';
+import { MovieService } from '../movie';
 import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
+import { Filter } from '../filter/filter';
 
 
 @Component({
-  imports: [MatListModule, MatMenuModule],
+  imports: [MatListModule, MatMenuModule, Filter],
   selector: 'app-navbar',
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',
@@ -55,5 +58,15 @@ export class Navbar {
 
   searchName = output<string>();
   watchlist = inject(Watchlist);
+
+  // router = inject(Router);
+  //  ngOnInit() : void{
+  //   console.log(this.router.url);
+  //  }
+  
+
+  movieService = inject(MovieService);
+
+  
   
 }

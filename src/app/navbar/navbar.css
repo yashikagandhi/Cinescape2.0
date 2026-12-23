@@ -4,3 +4,89 @@
   z-index: 1000;
   background-color: #ffffff;
 }
+
+.navbar.bg-dark {
+    background-color: var(--bg-glass) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar-brand {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    color: var(--text-primary) !important;
+}
+
+.nav-link.text-white {
+    color: var(--text-secondary) !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+.nav-link.text-white:hover,
+.nav-link.text-white:focus {
+    color: var(--accent-teal) !important;
+}
+
+.navbar .form-control,
+.navbar .form-select {
+    background-color: var(--bg-sunken);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    padding: 0.45rem 1rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.navbar .form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.navbar .form-control:focus,
+.navbar .form-select:focus {
+    background-color: var(--bg-sunken);
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+    color: var(--text-primary);
+}
+
+.navbar .btn-outline-light,
+.navbar .btn-outline-success {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    color: var(--text-primary);
+    background-color: var(--bg-elevated);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.45rem 1rem;
+    white-space: nowrap;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.navbar .btn-outline-light:hover,
+.navbar .btn-outline-success:hover,
+.navbar .btn-outline-success:focus,
+.navbar .btn-outline-success.show {
+    border-color: var(--border-hover);
+    background-color: var(--accent-purple-soft);
+    color: var(--text-primary);
+}
+
+#watchlist-menu.dropdown-menu {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    min-width: 240px;
+    padding: 0.5rem 0;
+    box-shadow: 0 16px 36px rgba(4, 7, 15, 0.65);
+}
+
+#watchlist-menu .dropdown-item-text {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    padding: 0.45rem 1rem;
+}

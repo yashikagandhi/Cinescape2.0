@@ -20,7 +20,13 @@
 
       </form>
 
+      <app-filter
+        (filtersApplied)="movieService.updateFilters($event)">
+      </app-filter>
+
     </div>
+
+    
 
     
     <div class="d-flex align-items-center gap-4">

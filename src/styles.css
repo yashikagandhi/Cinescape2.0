@@ -1,1 +1,155 @@
-/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+
+  
+  --bg-canvas: #070b16;         
+  --bg-elevated: #0d1426;       
+  --bg-sunken: #04070f;         
+  --bg-glass: rgba(7, 11, 22, 0.82);
+
+  
+  --border-subtle: rgba(159, 176, 204, 0.16);
+  --border-hover: rgba(139, 92, 246, 0.55); 
+
+  
+  --text-primary: #f1f5ff;
+  --text-secondary: #9fb0cc;
+  --text-muted: #647494;
+
+  
+  --accent-teal: #2dd4bf;       
+  --accent-teal-hover: #5eead4;
+  --accent-teal-ink: #041316;   
+
+  --accent-purple: #8b5cf6;     
+  --accent-purple-soft: rgba(139, 92, 246, 0.16);
+
+ 
+  --seat-open: #16223b;
+  --seat-booked: #232a3d;
+  --status-danger: #f43f5e;
+
+  
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --transition-fast: 180ms ease;
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+h1, h2, .display-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+
+.btn-pill-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--accent-teal);
+  color: var(--accent-teal-ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-pill-teal:hover:not(:disabled) {
+  background-color: var(--accent-teal-hover);
+  box-shadow: 0 0 20px rgba(45, 212, 191, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-pill-teal:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+.btn-pill-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn-pill-ghost:hover {
+  border-color: var(--border-hover);
+  background-color: var(--accent-purple-soft);
+}
+
+
+.cine-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.cine-card:hover {
+  border-color: var(--border-hover);
+}
+
+
+.cine-input {
+  background-color: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  padding: 0.55rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.cine-input:focus {
+  border-color: var(--accent-teal);
+}

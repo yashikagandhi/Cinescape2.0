@@ -171,6 +171,66 @@ export class MovieService {
 
   filteredMovies = signal(this.movieCollection);
 
+  activeFilters = {
+  genres: [] as string[],
+  languages: [] as string[],
+  ratingSort: ''
+};
+
+selectedCity = 'Delhi';
+searchText = '';
+
+updateFilters(filters: {
+  genres: string[];
+  languages: string[];
+  ratingSort: string;
+}): void {
+  this.activeFilters = filters;
+  this.updateMovies();
+}
+
+updateCity(city: string): void {
+  this.selectedCity = city;
+  this.updateMovies();
+}
+
+updateSearch(search: string): void {
+  this.searchText = search;
+  this.updateMovies();
+}
+
+updateMovies(): void {
+
+  let result = this.movieCollection.filter(movie => {
+
+    const matchesGenre =
+      this.activeFilters.genres.length === 0 ||
+      this.activeFilters.genres.includes(movie.genre);
+
+    const matchesLanguage =
+      this.activeFilters.languages.length === 0 ||
+      this.activeFilters.languages.includes(movie.language);
+
+    const matchesCity =
+      this.selectedCity === '' ||
+      movie.city.includes(this.selectedCity);
+
+    const matchesSearch =
+      movie.name.toLowerCase().includes(this.searchText.toLowerCase());
+
+    return matchesGenre && matchesLanguage && matchesCity && matchesSearch;
+  });
+
+  if (this.activeFilters.ratingSort === 'high') {
+    result.sort((a, b) => b.rating - a.rating);
+  }
+  else if (this.activeFilters.ratingSort === 'low') {
+    result.sort((a, b) => a.rating - b.rating);
+  }
+
+  this.filteredMovies.set(result);
+}
+
 
 
 }
