@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
 import { MovieService } from '../movie';
 import { MatChipsModule } from '@angular/material/chips';
@@ -14,6 +14,8 @@ import { theatre } from '../interfaces';
 })
 export class BookingPage {
   route: ActivatedRoute = inject(ActivatedRoute);
+
+  router = inject(Router)
 
   movieService = inject(MovieService);
   
@@ -49,6 +51,13 @@ export class BookingPage {
 
   selectTime(time: string) {
     this.selectedTime = time;
+  }
+
+  goToSeats(theatreId: number, time: string) {
+    if (!this.movie) return;
+
+    this.selectTime(time);
+    this.router.navigate(['/selectSeat', this.movie.id, theatreId]);
   }
 
 

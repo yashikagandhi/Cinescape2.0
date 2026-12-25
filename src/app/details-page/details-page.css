@@ -1,67 +1,121 @@
-            
-            
-            
-            
-            
-            .container {
-                display: flex;
-                align-items: center;
-                gap: 55px;
+.container {
+  display: flex;
+  align-items: center;
+  gap: 55px;
 
-                max-width: 1000px;
-                width: 100%;
-                margin: auto;
-            }
-
-            .card-display{
-                perspective: 1000px; 
-                display: inline-block;
-            }
-
-            .movie-poster {
-                width: 280px;
-                height: 410px;
-
-                object-fit: cover;
-
-                border-radius: 12px;
-
-                transition: transform 0.4s ease, box-shadow 0.4s ease;
-
-                box-shadow: 0 15px 40px rgba(0,0,0,0.5);
-            }
-
-            .movie-poster:hover img{
-                transform: translateZ(20px);
-                box-shadow: 20px 25px 40px rgba(0, 0, 0, 0.35);
-            }
+  max-width: 1000px;
+  width: 100%;
+  margin: auto;
+}
 
 
-            .text{
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-            }
 
-            .image{
-                width: 200px;
-                height: 300px;
-                border-radius: 20px;
-                margin: 20px;
-            }
+.card-display {
+  perspective: 1000px;
+  display: inline-block;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
 
-            .banner {
-                min-height: 800px;
+.card-display:hover{
+    border-color: var(--border-hover);
+    box-shadow: 0 14px 30px rgba(4, 7, 15, 0.55);
+}
 
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
+.movie-poster {
+  width: 280px;
+  height: 410px;
 
-                display: flex;
-                align-items: center;
+  object-fit: cover;
+}
 
-                color: white;
+.movie-info {
+    color: var(--text-primary);
+    font-family: var(----font-sans);
+}
+
+.movie-info h1{
+    font-family: var(--font-display);
+}
+
+.bookBtn{
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.48rem 1.15rem;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.bookBtn:hover, .bookBtn:focus{
+    border-color: var(--border-hover);
+    background-color: var(--accent-purple-soft);
+    color: var(--text-primary);
+}
+
+.WatchlistBtn{
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.48rem 1.15rem;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.WatchlistBtn:hover, .WatchlistBtn:focus{
+    border-color: var(--border-hover);
+    background-color: var(--accent-purple-soft);
+    color: var(--text-primary);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
 
 
-                padding: 60px 8%;
-            }
+.movie-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem; 
+}
+
+.movie-tags span {
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    background-color: var(--bg-sunken);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 0.25rem 0.75rem;
+    line-height: 1.2;
+}
+
+.icon{
+    color: var(--text-secondary);
+}
+
+.banner {
+  min-height: 600px;
+
+  background: linear-gradient(to top, rgb(0, 0, 22), rgb(0, 0, 38), rgb(1, 1, 49) );
+
+  /* background-color: var(--bg-canvas); */
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+
+  color: white;
+
+  padding: 60px 8%;
+}

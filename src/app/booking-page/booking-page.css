@@ -2,7 +2,7 @@
 :host {
     display: block;
     min-height: 100vh;
-    background: #101010;
+    background: var(--bg-canvas);
     color: white;
 }
 
@@ -11,7 +11,7 @@
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: #181818;
+    background: var(--bg-elevated);
     border-bottom: 1px solid #303030;
     box-shadow: 0 5px 5px -5px rgba(0, 0, 0, 0.4);
     padding: 15px 5%;
@@ -28,7 +28,8 @@
 .date-heading {
     font-size: 11px;
     letter-spacing: 1.5px;
-    color: #999;
+    color: var(--text-primary);
+    font-family: var(--font-display);
     font-weight: 600;
 }
 
@@ -38,8 +39,8 @@
     align-items: center;
     justify-content: center;
     background: transparent;
-    border: 1px solid red;
-    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
     color: white;
     padding: 9px 22px;
     cursor: pointer;
@@ -58,16 +59,17 @@
 }
 
 .date-option:hover {
-    border-color: #dc3545;
+    border-color: var(--accent-teal) ;
 }
 
 .date-option.active {
-    background: #dc3545;
-    border-color: #dc3545;
+    background-color: var(--accent-teal);
+    border-color: var(--accent-teal);
+    color: var(--accent-teal-dark-ink);
 }
 
 .date-option.active .date-month {
-    color: white;
+    color: var(--accent-teal-dark-ink);
 }
 
 
@@ -103,13 +105,14 @@
     flex-direction: column;
     gap: 18px;
     padding: 27px 25px;
-    background: #1b1b1b;
+    background-color: var(--bg-elevated);
+    color: var(--accent-teal-ink);
     border-bottom: 1px solid #333;
     transition: background 0.2s;
 }
 
 .theatre-row:hover {
-    background: #222;
+    background-color: var(--accent-purple-soft);
 }
 
 .theatre-name h3 {
@@ -122,21 +125,35 @@
 
 .showtimes {
     display: flex;
-    gap: 12px;
-}
-
-mat-chip-listbox {
-    display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
 }
 
-mat-chip-option {
-    --mdc-chip-elevated-container-color: #292929;
-    --mdc-chip-label-text-color: #ddd;
-    --mdc-chip-selected-container-color: #dc3545;
-    --mdc-chip-with-trailing-icon-selected-trailing-icon-color: white;
-    --mdc-chip-selected-label-text-color: white;
+.showtime-btn {
+  
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    
 }
+
+.showtime-btn:hover {
+  border-color: var(--border-hover);
+  background-color: var(--accent-purple-soft);
+  
+}
+
 
 

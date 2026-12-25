@@ -15,14 +15,15 @@
   --border-hover: rgba(139, 92, 246, 0.55); 
 
   
-  --text-primary: #f1f5ff;
+  --text-primary: rgb(236, 216, 251);
   --text-secondary: #9fb0cc;
   --text-muted: #647494;
 
   
-  --accent-teal: #2dd4bf;       
-  --accent-teal-hover: #5eead4;
-  --accent-teal-ink: #041316;   
+  --accent-teal: #2dbed4;       
+  --accent-teal-hover: #5ed7ea;
+  --accent-teal-ink: #4bd1ec;
+  --accent-teal-dark-ink: rgb(5, 5, 66);   
 
   --accent-purple: #8b5cf6;     
   --accent-purple-soft: rgba(139, 92, 246, 0.16);
@@ -39,6 +40,7 @@
   
   --radius-card: 12px;
   --radius-pill: 999px;
+  --radius-chip: 8px;
   --transition-fast: 180ms ease;
 }
 

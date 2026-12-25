@@ -2,15 +2,66 @@
 :host {
     display: block;
     min-height: 100vh;
-    background: #010132;
-    color: white;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
 }
 
+.seat-controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.25rem;
+}
 
+.seat-limit-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.seat-limit-form label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.seat-limit-form input[type="number"] {
+    width: 4.5rem;
+    padding: 0.35rem 0.65rem;
+    background-color: var(--bg-sunken);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-align: center;
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.seat-limit-form input[type="number"]:focus {
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+}
+
+.seat-counter {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.seat-counter strong {
+    color: var(--accent-teal);
+}
 
 .seat-container {
-    padding: 20px;
-    overflow-x: auto;
+    background-color: var(--bg-sunken);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 1.75rem 1.25rem;
 }
 
 .theatre-row {
@@ -35,8 +86,8 @@
 }
 
 .button-group {
-    display: flex;
-    gap: 8px;
+    position: relative;
+    display: inline-flex;
 }
 
 .button-group input[type="checkbox"] {
@@ -50,28 +101,33 @@
     align-items: center;
 }
 
-/* .button-group label {
-    width: 38px;
-    height: 32px;
-    padding: 0;
-
-    display: flex;
+.button-group label {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-
-    border: 1.5px solid #ccc;
-    border-radius: 6px;
+    width: 2.25rem;
+    height: 2.1rem;
+    border-radius: 8px 8px 4px 4px; 
+    background-color: var(--bg-elevated);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    color: var(--text-primary);
+    font-size: 0.72rem;
+    font-weight: 600;
     cursor: pointer;
     user-select: none;
-    font-size: 13px;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
 
-    transition: all 0.2s ease;
+.button-group label:hover {
+    border-color: var(--accent-purple);
+    background-color: var(--accent-purple-soft);
+    transform: translateY(-1px);
 }
 
 .button-group input[type="checkbox"]:checked + label {
-    background-color: rgb(8, 85, 172);
-    border-color: rgb(1, 93, 1);
-    color: white;
+    background-color: var(--accent-teal);
+    border-color: var(--accent-teal);
+    color: var(--accent-teal-dark-ink);
 }
 
 .button-group input[type="checkbox"]:focus-visible + label {
@@ -80,126 +136,14 @@
 }
 
 .button-group input[type="checkbox"]:disabled + label {
-    background-color: rgb(122, 119, 119);
+    background-color: var(--seat-booked);
     border-color: rgb(63, 62, 62);
-    color: rgb(240, 238, 238);
+    color: var(--text-muted);
     cursor: not-allowed;
     
-} */
-
-
-.button-group {
-    position: relative;
-    width: 44px;
-    height: 46px;
-    flex-shrink: 0;
 }
 
-.button-group input[type="checkbox"] {
-    position: absolute;
-    opacity: 0;
-}
 
-/* Overall seat and armrests */
-.button-group label {
-    --seat: #d1e7dd;
-    --seat-border: #198754;
-
-    position: relative;
-    display: block;
-
-    width: 44px;
-    height: 46px;
-
-    cursor: pointer;
-
-    /* Two armrests */
-    background:
-        linear-gradient(
-            to right,
-            var(--seat-border) 0 5px,
-            transparent 5px 39px,
-            var(--seat-border) 39px 44px
-        );
-
-    border-radius: 5px;
-}
-
-/* Backrest */
-.button-group label::before {
-    content: "";
-    position: absolute;
-
-    top: 2px;
-    left: 7px;
-
-    width: 30px;
-    height: 21px;
-
-    background: var(--seat);
-    border: 2px solid var(--seat-border);
-    border-radius: 10px 10px 5px 5px;
-
-    box-shadow: inset 0 3px 4px rgba(0,0,0,0.12);
-
-    z-index: 1;
-}
-
-/* Cushion */
-.button-group label::after {
-    content: "";
-    position: absolute;
-
-    left: 5px;
-    bottom: 3px;
-
-    width: 34px;
-    height: 15px;
-
-    background: var(--seat);
-    border: 2px solid var(--seat-border);
-    border-radius: 5px 5px 9px 9px;
-
-    box-shadow: 0 2px 3px rgba(0,0,0,0.15);
-
-    z-index: 1;
-}
-
-/* Seat number */
-.button-group label span {
-    position: absolute;
-    bottom: 5px;
-    left: 0;
-    width: 100%;
-
-    text-align: center;
-    font-size: 9px;
-    font-weight: 700;
-
-    color: #145c3a;
-    z-index: 2;
-}
-
-/* Selected seats */
-.button-group input:checked + label {
-    --seat: #198754;
-    --seat-border: #116638;
-}
-
-.button-group input:checked + label span {
-    color: white;
-}
-
-/* Unavailable seats */
-.button-group input:disabled + label {
-    --seat: #adb5bd;
-    --seat-border: #7d858b;
-    cursor: not-allowed;
-}
-
-.button-group input:disabled + label span {
-    color: #343a40;
-}
 
 
 .seat-gap {
@@ -230,5 +174,27 @@
     margin-top: 10px;
     color: #777;
     font-size: 16px;
+}
+
+.btn.btn-primary {
+    padding: 0.7rem 1.85rem;
+    border: var(--border-hover);
+    background-color: var(--accent-teal);
+    color: var(--accent-teal-dark-ink);
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background-color var(--transition-fast);
+}
+
+.btn.btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-teal-hover);
+    transform: translateY(-1px);
+}
+
+.btn.btn-primary:disabled {
+    background-color: var(--bg-elevated);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+    opacity: 0.65;
 }
 
