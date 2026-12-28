@@ -1,5 +1,11 @@
 package main
 
+import (
+	"context"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
 var MovieCollection = []MovieObj{
 	{
 		ID:          101,
@@ -146,3 +152,32 @@ var MovieCollection = []MovieObj{
 		City:        []string{"Mumbai", "Delhi", "Lucknow", "Pune", "Chennai"},
 	},
 }
+
+func LoadMockData(conn *pgxpool.Pool, arr []MovieObj) (err error) {
+
+	query := `INSERT INTO movies (id, name, genre, language, rating, release_year, ticket_price, is_available, image, city)
+				VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)` 
+
+	for i := 0; i<len(arr); i++{
+		curr := MovieCollection[i]
+		_, err = conn.Exec(context.Background(), query,
+			curr.ID, curr.Name, curr.Genre, curr.Language, curr.Rating, curr.ReleaseYear, curr.TicketPrice, curr.IsAvailable, curr.Image, curr.City)
+
+
+		if err != nil {
+
+			return err
+
+		}
+
+		
+	}
+
+	return nil
+}
+
+// func DeleteAllMovies(conn *pgxpool.Pool){
+
+// 	query := `DELETE FROM`
+
+// }

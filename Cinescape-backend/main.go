@@ -1,23 +1,47 @@
 package main
 
 import (
-	"errors"
+	"context"
+	"encoding/json"
+	"fmt"
 	"log"
 	"net/http"
+	"os"
 	"strconv"
 
 	"github.com/gin-gonic/gin"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 func main() {
 
 	log.SetFlags(log.LstdFlags|log.Lshortfile)
 
+	cfg, err := ReadConfigFile("config.json")
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	log.Println(cfg)
+
+	if cfg.Datastore == "db" {
+    	Conn = CreateConn(cfg)
+    	defer Conn.Close()
+	}
+
+    // err = LoadMockData(Conn, MovieCollection)
+
+    // if err != nil{
+    //     log.Fatal(err)
+    // }
+
 	router := gin.Default()
 	router.GET("/movies", getMovies)
 	router.GET("/movies/:id", getMovieByIDHandler)
 	router.PATCH("/movies/:id", toggleMovieStatus)
 	router.POST("/movies", addMovie)
+	router.DELETE("/movies/:id", deleteMoviebyID)
 	router.Run("localhost:5050")
 
 
@@ -45,8 +69,56 @@ func toggleMovieStatus(context *gin.Context){
 	context.IndentedJSON(http.StatusOK, movie)
 }
 
-func getMovies(context *gin.Context){
-	context.IndentedJSON(http.StatusOK, MovieCollection)
+func getMovies(ctxt *gin.Context) {
+
+    rows, err := Conn.Query(
+        context.Background(),
+        "SELECT id, name, genre, language, rating, release_year, ticket_price, is_available, image, city FROM movies",
+    )
+
+    if err != nil {
+        ctxt.IndentedJSON(http.StatusInternalServerError,
+            gin.H{"error": err.Error()})
+        return
+    }
+
+    defer rows.Close()
+
+    var movies []MovieObj
+
+    for rows.Next() {
+
+        var movie MovieObj
+
+        err := rows.Scan(
+            &movie.ID,
+            &movie.Name,
+            &movie.Genre,
+            &movie.Language,
+            &movie.Rating,
+            &movie.ReleaseYear,
+            &movie.TicketPrice,
+            &movie.IsAvailable,
+            &movie.Image,
+            &movie.City,
+        )
+
+        if err != nil {
+            ctxt.IndentedJSON(http.StatusInternalServerError,
+                gin.H{"error": err.Error()})
+            return
+        }
+
+        movies = append(movies, movie)
+    }
+
+    if err := rows.Err(); err != nil {
+        ctxt.IndentedJSON(http.StatusInternalServerError,
+            gin.H{"error": err.Error()})
+        return
+    }
+
+    ctxt.IndentedJSON(http.StatusOK, movies)
 }
 
 func addMovie(context *gin.Context){
@@ -56,10 +128,71 @@ func addMovie(context *gin.Context){
 		return
 	}
 
+    query := `INSERT INTO movies ( id, name, genre, language, rating, release_year, ticket_price, is_available, image, city)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`
+
+    _, err := Conn.Exec(context.Request.Context(), query,
+        newMovie.ID,
+        newMovie.Name,
+        newMovie.Genre,
+        newMovie.Language,
+        newMovie.Rating,
+        newMovie.ReleaseYear,
+        newMovie.TicketPrice,
+        newMovie.IsAvailable,
+        newMovie.Image,
+        newMovie.City,
+    )
+
+    if err != nil {
+        log.Println("Error inserting movie:", err)
+        context.IndentedJSON(http.StatusInternalServerError, gin.H{
+            "error": "Could not add movie",
+        })
+        return
+    }
+
 	MovieCollection = append(MovieCollection, newMovie)
 
 	context.IndentedJSON(http.StatusCreated, newMovie)
 
+}
+
+func deleteMoviebyID(ctxt *gin.Context) {
+    id, err := strconv.Atoi(ctxt.Param("id"))
+
+    if err != nil {
+        ctxt.IndentedJSON(http.StatusBadRequest, gin.H{"error": "Invalid ID"})
+        return
+    }
+
+    i := -1
+
+    for index, movie := range MovieCollection {
+        if movie.ID == id {
+            i = index
+            break
+        }
+    }
+
+    if i == -1 {
+        ctxt.IndentedJSON(http.StatusNotFound, gin.H{"error": "Movie Not Found"})
+        return
+    }
+
+    query := `DELETE FROM movies WHERE id = $1`
+
+    _, err = Conn.Exec(context.Background(), query, id)
+
+    if err != nil {
+
+	return
+
+	}
+
+    MovieCollection = append(MovieCollection[:i], MovieCollection[i+1:]...)
+
+    getMovies(ctxt)
 }
 
 func getMovieByIDHandler(context *gin.Context){
@@ -81,13 +214,65 @@ func getMovieByIDHandler(context *gin.Context){
 }
 
 func getMovieByID(id int)(*MovieObj, error){
-	for i, t := range MovieCollection{
-		if t.ID == id{
-			return&MovieCollection[i], nil
-		}
+	query := `SELECT id, name, genre, language, rating,
+              release_year, ticket_price, is_available, image, city
+              FROM movies WHERE id = $1`
+
+    var movie MovieObj
+
+    err := Conn.QueryRow(context.Background(), query, id).Scan(
+        &movie.ID,
+        &movie.Name,
+        &movie.Genre,
+        &movie.Language,
+        &movie.Rating,
+        &movie.ReleaseYear,
+        &movie.TicketPrice,
+        &movie.IsAvailable,
+        &movie.Image,
+        &movie.City,
+    )
+
+    if err != nil {
+        return nil, err
+    }
+
+    return &movie, nil
+}
+
+func ReadConfigFile(fileName string) (cfg Config, err error) {
+	data, err := os.ReadFile(fileName)
+	if err != nil {
+		return Config{}, err
 	}
 
-	return nil, errors.New("Movie Not Found")
+	err = json.Unmarshal(data, &cfg)
+
+	return cfg, err
+
+}
+
+func CreateConn(cfg Config) *pgxpool.Pool {
+
+    connStr := "postgres://" + cfg.Db.User + ":" +
+        cfg.Db.Password + "@" + cfg.Db.Host + ":" +
+        fmt.Sprintf("%d", cfg.Db.Port) + "/" + cfg.Db.Dbname
+
+    conn, err := pgxpool.New(context.Background(), connStr)
+
+    if err != nil {
+        log.Fatal("Unable to connect:", err)
+    }
+
+    err = conn.Ping(context.Background())
+
+    if err != nil {
+        log.Fatal("Unable to ping database:", err)
+    }
+
+    log.Println("Connected to PostgreSQL!")
+
+    return conn
 }
 
 

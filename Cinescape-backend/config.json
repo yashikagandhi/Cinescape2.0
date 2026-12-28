@@ -1,0 +1,13 @@
+{
+  "datastore": "db",
+  "file": {
+    "path": ""
+  },
+  "db": {
+    "host": "localhost",
+    "port": 5434,
+    "user": "postgres",
+    "password": "bookMyShowClone",
+    "dbname": "cinescape_db"
+  }
+}
