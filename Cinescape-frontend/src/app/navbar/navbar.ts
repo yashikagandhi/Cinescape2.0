@@ -34,12 +34,17 @@ export class Navbar {
         this.selectedCity = selected.value;
         this.selectCity();
     }
-}
+
+    console.log("OnCityChange");
+  }
 
   selectCity(): void{
+    console.log("selectCity")
     this.chosenCity.emit({
       city: this.selectedCity,
     });
+
+    
   }
 
   chosenCity = output<{

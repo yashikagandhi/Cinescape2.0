@@ -24,7 +24,7 @@ export class App implements OnInit{
 
   movieService = inject(MovieService);
 
-  movieCollection = this.movieService.movieCollection;
+  movieCollection = this.movieService.filteredMovies;
 
   activeFilters = {
     genres: [] as string[],
@@ -56,7 +56,8 @@ export class App implements OnInit{
 
   updateMovies(): void {
 
-    let result = this.movieCollection.filter(movie => {
+
+    let result = this.movieService.movieCollection.filter(movie => {
 
       const matchesGenre =
         this.activeFilters.genres.length === 0 ||
@@ -82,6 +83,8 @@ export class App implements OnInit{
       else if (this.activeFilters.ratingSort === 'low') {
         result.sort((a, b) => a.rating - b.rating);
       }
+
+      
 
     this.movieService.filteredMovies.set(result);
   }

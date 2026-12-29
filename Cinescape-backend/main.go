@@ -44,7 +44,7 @@ func main() {
             "http://localhost:4200",
         },
         AllowMethods: []string{
-            "GET", "POST", "PUT", "DELETE", "OPTIONS",
+            "GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS",
         },
         AllowHeaders: []string{
             "Origin", "Content-Type", "Accept",
@@ -57,7 +57,9 @@ func main() {
 	router.PATCH("/movies/:id", toggleMovieStatus)
 	router.POST("/movies", addMovie)
 	router.DELETE("/movies/:id", deleteMoviebyID)
-	router.Run(":5050")
+	if err := router.Run(":5050"); err != nil {
+        log.Fatal(err)
+    }
 
 
 	log.Println("working")
