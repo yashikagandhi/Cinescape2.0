@@ -1,5 +1,5 @@
 import { Injectable, signal, inject } from '@angular/core';
-import { MovieService } from './movie';
+import { MovieService } from './movieService';
 
 type Movie = MovieService['movieCollection'][number];
 

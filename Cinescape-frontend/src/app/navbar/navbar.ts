@@ -1,7 +1,7 @@
 import { Component, output, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Watchlist } from '../watchlist';
-import { MovieService } from '../movie';
+import { MovieService } from '../movieService';
 import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
 import { Filter } from '../filter/filter';

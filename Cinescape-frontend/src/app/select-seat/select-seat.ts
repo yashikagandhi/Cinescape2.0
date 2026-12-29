@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
-import { MovieService } from '../movie';
+import { MovieService } from '../movieService';
 import { theatre1AllSeats } from '../dummyData/theatre1-seats';
 import { theatre2AllSeats } from '../dummyData/theatre2-seats';
 import { SeatRow } from '../interfaces';

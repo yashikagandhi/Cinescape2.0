@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
-import { MovieService } from '../movie';
+import { MovieService } from '../movieService';
 import { MatChipsModule } from '@angular/material/chips';
 import { theatre } from '../interfaces';
 

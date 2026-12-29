@@ -1,7 +1,7 @@
 import { Component, inject, OnInit} from '@angular/core';
 import { Navbar } from './navbar/navbar';
 import { Filter } from './filter/filter';
-import { MovieService } from './movie';
+import { MovieService } from './movieService';
 import { RouterOutlet,Router } from '@angular/router';
 
 @Component({

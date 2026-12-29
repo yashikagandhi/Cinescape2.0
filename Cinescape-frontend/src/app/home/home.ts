@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MovieService } from '../movie';
+import { MovieService } from '../movieService';
 
 
 
@@ -12,10 +12,26 @@ import { MovieService } from '../movie';
   templateUrl: './home.html',
 })
 
-export class Home {
-  movieService = inject(MovieService);
+export class Home implements OnInit {
+
+  private movieService = inject(MovieService);
+
+  ngOnInit(): void {
+
+    this.movieService.getMovies().subscribe({
+
+      next: (data) => {
+        console.log('Movies fetched from PostgreSQL:', data);
+      },
+
+      error: (err) => {
+        console.error('Error fetching movies:', err);
+      }
+
+    });
+
+  }
 
   movieCollection = this.movieService.filteredMovies;
-
 
 }

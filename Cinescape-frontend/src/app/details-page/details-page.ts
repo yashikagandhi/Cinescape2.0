@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { MovieService } from '../movie';
+import { MovieService } from '../movieService';
 import { Watchlist } from '../watchlist';
 import { BookingPage } from '../booking-page/booking-page';
 import { RouterLink } from '@angular/router';
